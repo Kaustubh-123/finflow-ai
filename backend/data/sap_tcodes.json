@@ -1,0 +1,384 @@
+{
+  "tcodes": [
+    {
+      "tcode": "FB50",
+      "description": "G/L Account Document Entry (Enjoy Transaction)",
+      "module": "FI-GL",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → General Ledger → Document Entry → FB50 - G/L Account Posting",
+      "required_fields": [
+        "Document Date",
+        "Posting Date",
+        "Document Type",
+        "Company Code",
+        "Posting Key",
+        "G/L Account",
+        "Amount",
+        "Currency"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code FB50 in the command field or navigate via SAP Menu → Accounting → Financial Accounting → General Ledger → Document Entry → G/L Account Posting",
+        "Step 2: Enter the Document Date and Posting Date in the header section",
+        "Step 3: Select the appropriate Document Type (e.g., SA for G/L Account Document)",
+        "Step 4: Enter the Company Code",
+        "Step 5: In the first line item, enter the G/L Account number for the debit entry",
+        "Step 6: Enter the amount in the Debit column",
+        "Step 7: Add the next line item with the G/L Account for the credit entry",
+        "Step 8: Enter the amount in the Credit column — ensure total debits equal total credits",
+        "Step 9: Enter any required text descriptions in the Item Text field",
+        "Step 10: Click the Simulate button (or Ctrl+F5) to verify the document",
+        "Step 11: Review the simulated document for accuracy",
+        "Step 12: Click Post (or Ctrl+S) to post the document"
+      ],
+      "common_errors": [
+        "Error: 'Balance in transaction currency' — Total debits and credits do not match. Verify all line item amounts.",
+        "Error: 'Account XXXX does not exist in company code YYYY' — The G/L account is not created in the specified company code. Check the account master in FS00.",
+        "Error: 'Posting period XXX YYYY is not open' — The fiscal period is closed. Open the period via OB52 or contact your FI admin.",
+        "Error: 'Document type XX is not defined for account type' — The document type does not allow postings to the specified account type. Use the correct document type.",
+        "Error: 'Tax code XX does not exist' — Verify the tax code is configured for the company code in FTXP."
+      ],
+      "best_practices": [
+        "Always use Document Type SA for standard G/L postings to maintain clean audit trails",
+        "Enter meaningful text in the Item Text field for every line item to aid in reconciliation",
+        "Use the Simulate function before posting to catch errors early",
+        "Ensure the correct fiscal year variant and posting period are open before posting",
+        "Use reference numbers consistently for cross-referencing with source documents",
+        "For recurring entries, consider using FBD1 (Recurring Entry) instead of manual posting"
+      ]
+    },
+    {
+      "tcode": "F-02",
+      "description": "G/L Account Posting (Legacy/Classic Transaction)",
+      "module": "FI-GL",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → General Ledger → Document Entry → F-02 - G/L Account Posting",
+      "required_fields": [
+        "Document Date",
+        "Document Type",
+        "Company Code",
+        "Posting Date",
+        "Currency",
+        "Posting Key",
+        "Account",
+        "Amount"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code F-02 in the command field",
+        "Step 2: Enter Document Date, Document Type (SA), and Company Code in the header",
+        "Step 3: Enter the Posting Date and Currency/Rate",
+        "Step 4: Enter Posting Key 40 (Debit) and the G/L Account number, then press Enter",
+        "Step 5: Enter the Amount and any additional fields (cost center, text, etc.)",
+        "Step 6: Press Enter to go to the next line item",
+        "Step 7: Enter Posting Key 50 (Credit) and the corresponding G/L Account, then press Enter",
+        "Step 8: Enter the Amount for the credit side",
+        "Step 9: Continue adding line items as needed",
+        "Step 10: Go to Document → Simulate to preview the posting",
+        "Step 11: Go to Document → Post to save the document"
+      ],
+      "common_errors": [
+        "Error: 'Enter a posting key' — Posting key is mandatory for each line item in classic transactions.",
+        "Error: 'Account type is not allowed for posting key' — Posting key 40/50 is for G/L accounts only. Use 01/11 for customers, 21/31 for vendors.",
+        "Error: 'Amount is zero or not entered' — Each line item requires a non-zero amount.",
+        "Error: 'Document does not balance' — Debits must equal credits before posting.",
+        "Error: 'Cost center is required for P&L account' — P&L accounts in CO-integrated companies need a cost center."
+      ],
+      "best_practices": [
+        "F-02 is the legacy transaction; prefer FB50 (Enjoy transaction) for faster data entry with a spreadsheet-like interface",
+        "Memorize common posting keys: 40=Debit G/L, 50=Credit G/L, 01=Customer Invoice, 11=Customer Credit, 21=Vendor Invoice, 31=Vendor Credit",
+        "Use the 'Held Document' function to save incomplete documents and complete them later",
+        "Always enter a Reference number for external document tracking",
+        "Assign cost objects (cost center, internal order, WBS element) for P&L postings to support CO reporting"
+      ]
+    },
+    {
+      "tcode": "F110",
+      "description": "Automatic Payment Program (Payment Run)",
+      "module": "FI-AP/AR",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → Accounts Payable → Periodic Processing → Payments → F110 - Automatic Payment Program",
+      "required_fields": [
+        "Run Date",
+        "Identification",
+        "Company Code (in Parameters)",
+        "Payment Method",
+        "Vendor/Customer Account Range",
+        "Next Payment Date"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code F110 in the command field",
+        "Step 2: Enter the Run Date (usually today's date) and a unique Identification code",
+        "Step 3: Click the 'Parameters' tab and configure: Company Code, Payment Method, Vendor Account Range",
+        "Step 4: Enter the Next Payment Date (items due up to this date will be selected)",
+        "Step 5: Click the 'Free Selection' tab if you need to add additional selection criteria",
+        "Step 6: Click the 'Additional Log' tab and select the desired log output options",
+        "Step 7: Click the 'Printout/Data Medium' tab and configure payment form and output settings",
+        "Step 8: Save the parameters (Ctrl+S)",
+        "Step 9: Click 'Proposal' → Schedule Proposal to generate the payment proposal",
+        "Step 10: Wait for the proposal job to complete, then review the proposal list",
+        "Step 11: Edit the proposal if needed (block/unblock items, change amounts)",
+        "Step 12: Click 'Payment Run' → Schedule Payment Run to execute the payments",
+        "Step 13: Click 'Printout' → Schedule Print to generate payment documents (cheques, bank transfers)"
+      ],
+      "common_errors": [
+        "Error: 'Payment run already exists for this date/identification' — Use a unique identification code for each run.",
+        "Error: 'No items selected for payment' — Check payment terms, baseline dates, and that items are not blocked for payment.",
+        "Error: 'House bank/account not determined' — Configure house bank determination rules in FBZP.",
+        "Error: 'Payment method not allowed' — Ensure the payment method is configured in FBZP for the company code and vendor master.",
+        "Error: 'Bank details missing for vendor' — Maintain bank details in vendor master (FK02/XK02) under Payment Transactions."
+      ],
+      "best_practices": [
+        "Always run a Proposal first and review it carefully before executing the Payment Run",
+        "Use meaningful Identification codes (e.g., 'AP_WEEKLY_0126' for weekly AP run on Jan 26)",
+        "Schedule payment runs during off-peak hours for large volumes",
+        "Review the payment proposal exception list to catch items that were not selected",
+        "Configure separate payment methods for different payment types (cheque, bank transfer, NEFT/RTGS)",
+        "Archive old payment run data periodically to maintain system performance"
+      ]
+    },
+    {
+      "tcode": "FB60",
+      "description": "Enter Incoming Invoices (Vendor Invoice - Enjoy Transaction)",
+      "module": "FI-AP",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → Accounts Payable → Document Entry → FB60 - Enter Incoming Invoices",
+      "required_fields": [
+        "Vendor",
+        "Invoice Date",
+        "Posting Date",
+        "Amount",
+        "Tax Code",
+        "G/L Account (expense line)",
+        "Company Code"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code FB60 in the command field",
+        "Step 2: Select the Transaction Type: Invoice or Credit Memo",
+        "Step 3: Enter the Vendor number in the header",
+        "Step 4: Enter Invoice Date, Posting Date, and Reference (vendor's invoice number)",
+        "Step 5: Enter the gross Amount and verify the Currency",
+        "Step 6: Verify or select the appropriate Tax Code (e.g., V1 for input GST)",
+        "Step 7: Check 'Calculate Tax' if you want SAP to compute tax automatically",
+        "Step 8: In the line items section, enter the G/L Account for the expense/asset",
+        "Step 9: Enter the net Amount and assign cost objects (cost center, order) if required",
+        "Step 10: Add additional line items if the invoice has multiple expense categories",
+        "Step 11: Click Simulate to verify the document balance",
+        "Step 12: Click Post to save the vendor invoice"
+      ],
+      "common_errors": [
+        "Error: 'Vendor XXXX is blocked for posting' — The vendor master has a posting block. Remove it via FK02 or contact AP admin.",
+        "Error: 'Tax amount differs from calculated amount' — The manually entered tax does not match the system-calculated tax. Verify the tax code and base amount.",
+        "Error: 'Payment terms not maintained' — Payment terms are missing in the vendor master. Update via FK02.",
+        "Error: 'Withholding tax information required' — TDS/WHT section code is mandatory for certain vendor types. Maintain WHT data in vendor master.",
+        "Error: 'Document amount is zero' — Enter a valid invoice amount before posting."
+      ],
+      "best_practices": [
+        "Always enter the vendor's invoice number in the Reference field for duplicate checking",
+        "Enable duplicate invoice checking in company code settings to prevent double payments",
+        "Verify the tax code matches the actual GST treatment (CGST+SGST for intra-state, IGST for inter-state)",
+        "For three-way matching with PO, use MIRO (Logistics Invoice Verification) instead of FB60",
+        "Enter the baseline date correctly as it drives payment due date calculation",
+        "For Indian localization, ensure TDS (WHT) section codes are properly assigned"
+      ]
+    },
+    {
+      "tcode": "FB70",
+      "description": "Enter Outgoing Invoices (Customer Invoice - Enjoy Transaction)",
+      "module": "FI-AR",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → Accounts Receivable → Document Entry → FB70 - Enter Outgoing Invoices",
+      "required_fields": [
+        "Customer",
+        "Invoice Date",
+        "Posting Date",
+        "Amount",
+        "Tax Code",
+        "G/L Account (revenue line)",
+        "Company Code"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code FB70 in the command field",
+        "Step 2: Select Invoice or Credit Memo as the transaction type",
+        "Step 3: Enter the Customer number in the header",
+        "Step 4: Enter Invoice Date, Posting Date, and Reference number",
+        "Step 5: Enter the gross invoice Amount and verify the Currency",
+        "Step 6: Select the Tax Code for output tax (e.g., A1 for output GST)",
+        "Step 7: In the line items, enter the Revenue G/L Account",
+        "Step 8: Enter the net revenue Amount",
+        "Step 9: Assign Profit Center and any other CO objects as needed",
+        "Step 10: Add additional line items for multiple revenue categories",
+        "Step 11: Click Simulate to preview the document",
+        "Step 12: Click Post to create the customer invoice"
+      ],
+      "common_errors": [
+        "Error: 'Customer XXXX does not exist in company code' — Create the customer master using FD01/XD01.",
+        "Error: 'Reconciliation account type does not match' — The G/L reconciliation account in the customer master is incorrect. Verify in FD02.",
+        "Error: 'Revenue account requires profit center' — Assign a profit center to revenue postings for proper profitability analysis.",
+        "Error: 'Tax code not permitted for this account' — The G/L account tax category does not match the selected tax code. Check in FS00.",
+        "Error: 'Credit limit exceeded' — Customer's credit limit has been reached. Review and adjust in FD32 if appropriate."
+      ],
+      "best_practices": [
+        "Use consistent numbering in the Reference field for easy cross-referencing with billing documents",
+        "Ensure output tax codes are correctly configured for GST compliance (CGST+SGST or IGST)",
+        "Assign profit centers to enable profitability analysis reporting",
+        "For SD-integrated billing, use VF01 (Billing Document) instead of manual FB70 postings",
+        "Review customer credit exposure before posting large invoices",
+        "Use dunning procedures (MHNK) to follow up on overdue customer invoices"
+      ]
+    },
+    {
+      "tcode": "FBL1N",
+      "description": "Vendor Line Items Display",
+      "module": "FI-AP",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → Accounts Payable → Account → FBL1N - Display/Change Line Items",
+      "required_fields": [
+        "Vendor Account",
+        "Company Code",
+        "Line Item Selection (Open/Cleared/All)"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code FBL1N in the command field",
+        "Step 2: Enter the Vendor Account number (or a range of vendors)",
+        "Step 3: Enter the Company Code",
+        "Step 4: Select the line item type: Open Items, Cleared Items, or All Items",
+        "Step 5: Optionally set the Key Date for open items or the Clearing Date range for cleared items",
+        "Step 6: Optionally enter additional selection criteria (document type, posting date range, amount range)",
+        "Step 7: Click Execute (F8) to display the line items",
+        "Step 8: Use the toolbar buttons to sort, filter, or subtotal the displayed items",
+        "Step 9: Double-click on any line item to display the full document (FB03)",
+        "Step 10: Use Layout button to customize columns displayed and save as a variant"
+      ],
+      "common_errors": [
+        "Error: 'No line items found for selection' — Broaden the selection criteria or check if the vendor has any postings in the specified period.",
+        "Error: 'No authorization for company code XXXX' — User lacks authorization for the company code. Request access via your basis/security team.",
+        "Error: 'Vendor account does not exist' — Verify the vendor number and company code combination.",
+        "Error: 'Maximum number of line items exceeded' — Narrow down the selection criteria or use background processing for large datasets."
+      ],
+      "best_practices": [
+        "Save frequently used selection criteria as Variants for quick access",
+        "Use ALV grid layout to customize and save your preferred column display",
+        "Export large result sets to Excel using the Download button for offline analysis",
+        "Use the Subtotal function to quickly see balances by document type, posting period, or payment terms",
+        "Compare open items regularly with vendor statements for reconciliation",
+        "Use FBL1N in conjunction with FK10N (Vendor Balance Display) for a complete picture"
+      ]
+    },
+    {
+      "tcode": "FBL3N",
+      "description": "G/L Account Line Items Display",
+      "module": "FI-GL",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → General Ledger → Account → FBL3N - Display/Change Line Items",
+      "required_fields": [
+        "G/L Account",
+        "Company Code",
+        "Line Item Selection (Open/Cleared/All)"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code FBL3N in the command field",
+        "Step 2: Enter the G/L Account number (or a range of accounts)",
+        "Step 3: Enter the Company Code",
+        "Step 4: Select Open Items, Cleared Items, or All Items",
+        "Step 5: Enter Posting Date range to limit the results",
+        "Step 6: Optionally specify Document Type, Amount, or other filters",
+        "Step 7: Click Execute (F8) to run the report",
+        "Step 8: Review the line items displayed in ALV grid format",
+        "Step 9: Use Sort/Filter/Subtotal functions in the ALV toolbar for analysis",
+        "Step 10: Double-click any item to drill down to the source document"
+      ],
+      "common_errors": [
+        "Error: 'Account is not managed on an open item basis' — Only accounts flagged for open item management in FS00 support open/cleared item views. Use 'All Items' instead.",
+        "Error: 'No items found' — Verify the posting date range and other selection criteria.",
+        "Error: 'Too many hits' — Restrict the date range or add more filters to reduce the result set.",
+        "Error: 'Account does not exist in company code' — Check the account number and company code."
+      ],
+      "best_practices": [
+        "Use FBL3N as the primary tool for G/L account reconciliation and investigation",
+        "Create and save custom ALV layouts showing the columns most relevant to your analysis",
+        "Use the Totals display to quickly see period-wise debit/credit summaries",
+        "For bank reconciliation, combine FBL3N with FF67 or FEBAN",
+        "Set up automatic email notifications for unusual postings using FBL3N variants in background jobs",
+        "Regularly review suspense and clearing accounts using FBL3N to ensure timely clearing"
+      ]
+    },
+    {
+      "tcode": "F-53",
+      "description": "Post Outgoing Payments (Vendor Payment)",
+      "module": "FI-AP",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → Accounts Payable → Document Entry → Outgoing Payment → F-53 - Post",
+      "required_fields": [
+        "Document Date",
+        "Company Code",
+        "Posting Date",
+        "Currency",
+        "Bank Account (G/L)",
+        "Amount",
+        "Vendor Account"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code F-53 in the command field",
+        "Step 2: Enter Document Date, Company Code, and Posting Date",
+        "Step 3: Enter the Currency and the Bank G/L Account (the account from which payment is made)",
+        "Step 4: Enter the payment Amount",
+        "Step 5: Enter the Vendor Account number and press Enter",
+        "Step 6: The system displays all open items for the vendor",
+        "Step 7: Select the items to be paid by clicking on them (they are highlighted)",
+        "Step 8: Use 'Process Open Items' if partial payment is needed — enter the partial amount",
+        "Step 9: Verify the 'Not Assigned' amount is zero (fully allocated)",
+        "Step 10: Click Simulate to preview the payment document",
+        "Step 11: Click Post to execute the payment"
+      ],
+      "common_errors": [
+        "Error: 'Unassigned amount is not zero' — The payment amount does not fully match selected open items. Adjust selections or handle the difference.",
+        "Error: 'Bank account does not exist' — Verify the bank G/L account number is correct and exists in the company code.",
+        "Error: 'Vendor is blocked for payment' — Remove the payment block in the vendor master (FK02).",
+        "Error: 'Exchange rate not maintained' — For foreign currency payments, maintain the exchange rate in OB08.",
+        "Error: 'Payment already exists for this invoice' — The invoice may have already been cleared. Check in FBL1N."
+      ],
+      "best_practices": [
+        "Always reconcile the bank G/L account after posting manual payments",
+        "For bulk payments, use F110 (Automatic Payment Program) instead of individual F-53 postings",
+        "Enter the bank reference (cheque number, UTR number) in the Reference field for bank reconciliation",
+        "Verify the payment amount matches the bank debit before posting",
+        "For partial payments, use the Partial Payment or Residual Item functionality appropriately",
+        "Post TDS/WHT deductions properly — SAP can calculate TDS automatically if WHT is configured"
+      ]
+    },
+    {
+      "tcode": "F-28",
+      "description": "Post Incoming Payments (Customer Receipt)",
+      "module": "FI-AR",
+      "navigation": "SAP Menu → Accounting → Financial Accounting → Accounts Receivable → Document Entry → Incoming Payment → F-28 - Post",
+      "required_fields": [
+        "Document Date",
+        "Company Code",
+        "Posting Date",
+        "Currency",
+        "Bank Account (G/L)",
+        "Amount",
+        "Customer Account"
+      ],
+      "steps": [
+        "Step 1: Enter transaction code F-28 in the command field",
+        "Step 2: Enter Document Date, Company Code, and Posting Date",
+        "Step 3: Enter the Currency and the Bank G/L Account (the account receiving the payment)",
+        "Step 4: Enter the received Amount",
+        "Step 5: Enter the Customer Account number and press Enter",
+        "Step 6: The system displays all open items (invoices) for the customer",
+        "Step 7: Select the invoices being paid by clicking on them",
+        "Step 8: For partial payments, double-click the item and enter the amount being paid",
+        "Step 9: Verify 'Not Assigned' shows zero (or handle the difference with a cash discount or write-off)",
+        "Step 10: Click Simulate to preview the clearing document",
+        "Step 11: Click Post to record the incoming payment"
+      ],
+      "common_errors": [
+        "Error: 'Amount not fully allocated' — Payment received does not match open invoices. Use partial payment, residual posting, or write-off the difference.",
+        "Error: 'Customer account does not exist' — Verify the customer number in the specified company code.",
+        "Error: 'Clearing not possible, items in different currencies' — Multi-currency clearing requires exchange rate maintenance. Update via OB08.",
+        "Error: 'Cash discount period expired' — The payment is past the cash discount date. Post without discount or override if authorized.",
+        "Error: 'Bank G/L account balance insufficient' — This is a warning; SAP allows posting but the bank account may go negative."
+      ],
+      "best_practices": [
+        "Enter the customer's payment reference (cheque number, NEFT UTR) in the Reference field",
+        "Use F-28 for individual receipts; for bulk processing, use F-26 (Incoming Payment - Partial) or automated lockbox processing",
+        "Process cash discounts correctly — SAP automatically calculates discount if within the discount period",
+        "For advance payments (on-account), use a special G/L indicator",
+        "Reconcile the bank G/L account daily with actual bank statements",
+        "Use the Residual Item method when the customer pays less than the invoice amount and you want to keep the original invoice open for the balance"
+      ]
+    }
+  ]
+}
